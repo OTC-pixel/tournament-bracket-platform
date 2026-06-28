@@ -82,7 +82,7 @@
     --border: 217.2 32.6% 17.5%;
     --input: 217.2 32.6% 17.5%;
     --ring: 212.7 26.8% 83.9%;
-    
+
     --sidebar-background: 240 5.9% 10%;
     --sidebar-foreground: 240 4.8% 95.9%;
     --sidebar-primary: 224.3 76.3% 48%;
@@ -106,16 +106,16 @@ body {
 }
 
 /* Scrollbar styles */
-::-webkit-scrollbar { 
-  width: 6px; 
-  height: 6px; 
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
 }
-::-webkit-scrollbar-track { 
-  background: #0a0e1a; 
+::-webkit-scrollbar-track {
+  background: #0a0e1a;
 }
-::-webkit-scrollbar-thumb { 
-  background: #1e2d45; 
-  border-radius: 3px; 
+::-webkit-scrollbar-thumb {
+  background: #1e2d45;
+  border-radius: 3px;
 }
 
 /* Animation */
@@ -128,10 +128,16 @@ body {
   animation: progress 6s linear forwards;
 }
 
-/* Full height */
+/* Full height — overflow-x:hidden prevents the page from silently
+   stretching wider than the viewport on mobile if any child element
+   (a wide table, an unwrapped flex row, etc.) overflows horizontally.
+   Without this, mobile browsers can lock vertical scroll until the
+   user first scrolls sideways to "discover" the real page width —
+   that's the exact bug this fixes. */
 html,
 body,
 #root {
   width: 100%;
   height: 100%;
+  overflow-x: hidden;
 }
