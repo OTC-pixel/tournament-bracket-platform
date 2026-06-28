@@ -419,7 +419,7 @@ body.light-theme .team-row.winner::after{color:#16a34a;}
 .bracket-scroll{
   overflow-x:auto;overflow-y:visible;
   -webkit-overflow-scrolling:touch;
-  touch-action:pan-x;
+  touch-action:pan-x pan-y;
   scrollbar-width:thin;
   scrollbar-color:#1e2d45 transparent;
 }
