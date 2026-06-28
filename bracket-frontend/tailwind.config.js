@@ -81,20 +81,12 @@ export default {
       },
       keyframes: {
         'accordion-down': {
-          from: {
-            height: '0'
-          },
-          to: {
-            height: 'var(--radix-accordion-content-height)'
-          }
+          from: { height: '0' },
+          to: { height: 'var(--radix-accordion-content-height)' }
         },
         'accordion-up': {
-          from: {
-            height: 'var(--radix-accordion-content-height)'
-          },
-          to: {
-            height: '0'
-          }
+          from: { height: 'var(--radix-accordion-content-height)' },
+          to: { height: '0' }
         }
       },
       animation: {
@@ -103,5 +95,10 @@ export default {
       }
     }
   },
-  plugins: [tailwindcssAnimate],
+  // Removed `plugins: [tailwindcssAnimate]` — that import was never added,
+  // and you confirmed no shadcn/ui components are in use, so this plugin
+  // (only needed for shadcn's accordion/dialog animation utilities) isn't
+  // actually required. The accordion-down/up keyframes above are unused
+  // without it, but harmless to leave defined in case you add shadcn later.
+  plugins: [],
 };
