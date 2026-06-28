@@ -1,7 +1,10 @@
 import axios from 'axios';
 
+// Uses VITE_API_URL in production (set in Vercel env vars), falls back
+// to localhost for local development. Vite only exposes env vars
+// prefixed with VITE_ to client-side code — anything else stays undefined.
 const api = axios.create({
-  baseURL: 'http://localhost:3001/api',
+  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:3001/api',
   headers: { 'Content-Type': 'application/json' },
 });
 
